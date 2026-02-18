@@ -1,20 +1,24 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    resolveAlias: {
+      fs: { browser: './empty-module.js' },
+      path: { browser: './empty-module.js' },
+      crypto: { browser: './empty-module.js' },
+    },
+  },
   webpack: (config, { isServer }) => {
-    // Add support for WASM files
     config.experiments = {
       ...config.experiments,
       asyncWebAssembly: true,
     };
 
-    // Handle .wasm files
     config.module.rules.push({
       test: /\.wasm$/,
       type: 'webassembly/async',
     });
 
-    // Handle sql.js Node.js modules in browser
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,
