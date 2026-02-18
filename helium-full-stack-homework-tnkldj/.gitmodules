@@ -1,0 +1,6 @@
+[submodule "backend"]
+	path = backend
+	url = https://github.com/cloudcaptainai/go-localization-large-backend
+[submodule "helium-full-stack-homework-tnkldj"]
+	path = helium-full-stack-homework-tnkldj
+	url = http://helium-wenzxg@git.codesubmit.io/helium/helium-full-stack-homework-tnkldj
